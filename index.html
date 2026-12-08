@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LogicSphere | How Computers Make Decisions</title>
+<meta name="description" content="LogicSphere explains logic gates, algorithms and step-by-step thinking with simple interactive examples.">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+<!-- Paste your Google tag / AdSense script here -->
+<style>
+:root{--plum:#4a1950;--rose:#d63a6a;--lemon:#fff1a8;--paper:#fffdf7;--ink:#2a1630}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Quicksand,Arial,sans-serif;font-weight:500;background:var(--paper);color:var(--ink);line-height:1.75;font-size:1.1rem}
+h1,h2,.logo{font-family:Merriweather,Georgia,serif;line-height:1.2}
+.w{max-width:1000px;margin:auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:18px;padding-bottom:18px;border-bottom:3px solid var(--plum)}
+.logo{font-size:1.4rem;font-weight:900;color:var(--plum)}
+nav a{color:var(--ink);font-weight:700;margin-right:18px}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center;padding-top:56px;padding-bottom:56px}
+h1{font-size:clamp(2.2rem,5.5vw,3.9rem);font-weight:900;margin-bottom:18px}
+.hero svg{width:100%;max-width:340px;justify-self:center}
+section{padding:56px 0}
+h2{font-size:clamp(1.6rem,3.5vw,2.3rem);color:var(--plum);margin-bottom:16px}
+.lab{background:var(--plum);color:#fff;border-radius:200px;text-align:center;padding:52px 8%}
+.lab h2{color:var(--lemon)}
+.lab button,.lab select{font:700 1.1rem Quicksand,sans-serif;padding:12px 20px;margin:8px;border-radius:40px;border:3px solid var(--lemon);background:#fff;color:var(--ink);cursor:pointer}
+.lab button[aria-pressed=true]{background:var(--lemon)}
+#bulb{width:90px;height:90px;border-radius:50%;margin:18px auto;background:#6d4a72}
+#bulb.on{background:var(--lemon);box-shadow:0 0 50px 14px #fff1a8aa}
+.algo{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.algo div{border:3px solid var(--plum);border-radius:24px;padding:26px}
+.algo ol{padding-left:22px}
+.think{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.think div{background:var(--lemon);aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:20px;font-size:.98rem}
+.disc{border-left:10px solid var(--rose);background:#fdeef3;padding:28px}
+.ad{text-align:center;margin:22px auto;padding:0 16px}
+footer{background:var(--ink);color:#fff;text-align:center;padding:36px 20px}
+footer a{color:var(--lemon);margin:0 10px}
+@media(max-width:780px){.hero,.algo{grid-template-columns:1fr}.think{grid-template-columns:1fr 1fr}.think div{aspect-ratio:auto;border-radius:30px}.lab{border-radius:40px}}
+</style>
+</head>
+<body>
+
+<nav class="w">
+  <div class="logo">◉ LogicSphere</div>
+  <div><a href="#gates">Logic lab</a><a href="#algorithms">Algorithms</a><a href="#thinking">Thinking skills</a></div>
+</nav>
+
+<header class="w hero">
+  <div>
+    <h1>Behind every smart screen are simple yes or no choices.</h1>
+    <p>LogicSphere shows how tiny decisions, joined in huge numbers, let computers calculate, search and sort.</p>
+  </div>
+  <svg viewBox="0 0 300 300" aria-hidden="true">
+    <circle cx="150" cy="150" r="130" fill="none" stroke="#4a1950" stroke-width="4"/>
+    <ellipse cx="150" cy="150" rx="130" ry="48" fill="none" stroke="#d63a6a" stroke-width="3"/>
+    <ellipse cx="150" cy="150" rx="55" ry="130" fill="none" stroke="#d63a6a" stroke-width="3"/>
+    <g fill="#4a1950"><circle cx="20" cy="150" r="12"/><circle cx="150" cy="20" r="12"/><circle cx="280" cy="150" r="12"/><circle cx="150" cy="280" r="12"/></g>
+    <circle cx="150" cy="150" r="30" fill="#fff1a8" stroke="#4a1950" stroke-width="4"/>
+  </svg>
+</header>
+
+<div class="ad"><!-- Ad slot 1: paste ad code here --></div>
+
+<section id="gates">
+<div class="w lab">
+  <h2>Switch on the light</h2>
+  <p>A logic gate takes inputs and gives one output. Choose a rule, then flip the switches.</p>
+  <p><select id="gate" aria-label="Choose a gate"><option value="and">AND: both must be on</option><option value="or">OR: at least one on</option><option value="xor">XOR: exactly one on</option></select></p>
+  <button class="sw" aria-pressed="false">Switch A</button><button class="sw" aria-pressed="false">Switch B</button>
+  <div id="bulb"></div>
+  <p id="state" aria-live="polite">The light is off.</p>
+</div>
+</section>
+
+<div class="ad"><!-- Ad slot 2: paste ad code here --></div>
+
+<section id="algorithms">
+<div class="w">
+  <h2>An algorithm is a clear set of steps</h2>
+  <p style="margin-bottom:24px">A recipe is a good comparison. Two methods can reach the same answer with very different effort.</p>
+  <div class="algo">
+    <div><h3>Linear search</h3><ol><li>Start at the first item.</li><li>Check whether it is the one you want.</li><li>If not, move to the next.</li></ol><p>It works on any list, but may check every item.</p></div>
+    <div><h3>Binary search</h3><ol><li>Look at the middle of a sorted list.</li><li>Discard the half that cannot hold the target.</li><li>Repeat with what is left.</li></ol><p>Among 1,000 sorted items, it needs at most 10 checks.</p></div>
+  </div>
+</div>
+</section>
+
+<section id="thinking">
+<div class="w">
+  <h2>Think like a problem solver</h2>
+  <div class="think">
+    <div><b>Break it down</b>Split a big task into small ones.</div>
+    <div><b>Find patterns</b>Notice what repeats.</div>
+    <div><b>Ignore noise</b>Keep only details that matter.</div>
+    <div><b>Test it</b>Try unusual cases and fix gaps.</div>
+  </div>
+</div>
+</section>
+
+<div class="ad"><!-- Ad slot 3: paste ad code here --></div>
+
+<section>
+<div class="w disc">
+  <h2>Disclaimer</h2>
+  <p>LogicSphere is for general education only. Examples are simplified and are not a complete course in electronics or computer science. No particular learning, exam or career result is promised. This page may show third-party ads, including ads from Google, which may use cookies. See our <a href="privacy.html">Privacy Policy</a>.</p>
+</div>
+</section>
+
+<footer>
+  <p><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a></p>
+  <p>© 2026 LogicSphere. All rights reserved.</p>
+</footer>
+
+<script>
+var sw=document.querySelectorAll('.sw'),gate=document.getElementById('gate');
+function update(){
+  var a=sw[0].getAttribute('aria-pressed')==='true',b=sw[1].getAttribute('aria-pressed')==='true';
+  var on=gate.value==='and'?a&&b:gate.value==='or'?a||b:a!==b;
+  document.getElementById('bulb').className=on?'on':'';
+  document.getElementById('state').textContent='The light is '+(on?'on.':'off.');
+}
+sw.forEach(function(s){s.onclick=function(){s.setAttribute('aria-pressed',s.getAttribute('aria-pressed')!=='true');update()}});
+gate.onchange=update;
+</script>
+</body>
+</html>
